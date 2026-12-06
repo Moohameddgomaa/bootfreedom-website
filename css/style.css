@@ -1,0 +1,217 @@
+/* ==========================================================================
+   BootFreedom · Coming soon page
+   ========================================================================== */
+
+/* Font (self-hosted DM Sans, SIL Open Font License, see fonts/OFL.txt)
+   ========================================================================== */
+@font-face {
+  font-family: "DM Sans";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+}
+
+/* Design tokens (shared with The MG Technology site)
+   ========================================================================== */
+:root {
+  --bg: #12161c;
+  --border: #262d38;
+  --heading: #e7eaef;
+  --text: #b3bbc6;
+  --muted: #848d9a;
+  --accent: #5574d4;
+  --accent-hover: #6483e0;
+  --accent-soft: rgba(85, 116, 212, 0.12);
+  --accent-line: rgba(85, 116, 212, 0.28);
+  --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --wrap: 1140px;
+}
+
+/* Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  background: radial-gradient(80% 60% at 50% 38%, #18202b 0%, var(--bg) 70%) fixed;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Header
+   ========================================================================== */
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  height: 68px;
+}
+
+.home-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 14.5px;
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.home-link img {
+  width: 30px;
+}
+
+.home-link:hover {
+  color: var(--heading);
+}
+
+/* Main
+   ========================================================================== */
+.stage {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 64px;
+  text-align: center;
+}
+
+.product-logo {
+  width: clamp(88px, 9vw, 112px);
+  margin-bottom: 26px;
+  filter: drop-shadow(0 12px 30px rgba(10, 60, 200, 0.35));
+}
+
+.stage h1 {
+  margin: 0;
+  color: var(--heading);
+  font-size: clamp(34px, 5.5vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 22px;
+  padding: 6px 14px;
+  border: 1px solid var(--accent-line);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: #a9baf0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Footer
+   ========================================================================== */
+.site-footer {
+  border-top: 1px solid var(--border);
+}
+
+.site-footer .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 22px;
+  padding-bottom: 26px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.site-footer a {
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.site-footer a:hover {
+  color: var(--heading);
+}
+
+/* 404 page
+   ========================================================================== */
+.not-found-code {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.not-found-text {
+  margin: 12px 0 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+/* Responsive
+   ========================================================================== */
+@media (max-width: 640px) {
+  .wrap {
+    padding: 0 20px;
+  }
+}
