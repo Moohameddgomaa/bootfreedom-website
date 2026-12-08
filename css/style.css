@@ -7,19 +7,17 @@
 }
 
 :root {
-  --bg: #12161c;
-  --border: #262d38;
-  --heading: #e7eaef;
-  --text: #b3bbc6;
-  --muted: #848d9a;
-  --accent: #5574d4;
-  --accent-hover: #6483e0;
-  --accent-soft: rgba(85, 116, 212, 0.12);
-  --accent-line: rgba(85, 116, 212, 0.28);
+  --mist: #e9efec;
+  --paper: #f7faf8;
+  --ink: #0f2a24;
+  --muted: #51655f;
+  --line: #cbd8d2;
+  --blue: #1f5ed6;
+  --blue-deep: #1748a8;
+  --blue-soft: #dce6f7;
   --font: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wrap: 1140px;
 }
-
 
 *,
 *::before,
@@ -37,8 +35,8 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
-  background: radial-gradient(80% 60% at 50% 38%, #18202b 0%, var(--bg) 70%) fixed;
-  color: var(--text);
+  background: radial-gradient(70% 55% at 50% 42%, var(--paper) 0%, var(--mist) 70%) fixed;
+  color: var(--ink);
   font-family: var(--font);
   font-size: 16px;
   line-height: 1.6;
@@ -51,12 +49,16 @@ img {
   height: auto;
 }
 
+p {
+  margin: 0;
+}
+
 a {
   color: inherit;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--blue);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -68,31 +70,48 @@ a {
   padding: 0 28px;
 }
 
+/* Header */
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background: rgba(233, 239, 236, 0.86);
+}
+
 .site-header .wrap {
   display: flex;
   align-items: center;
+  justify-content: center;
   height: 68px;
 }
 
-.home-link {
-  display: flex;
+.brand {
+  display: inline-flex;
   align-items: center;
   gap: 10px;
-  color: var(--muted);
-  font-size: 14.5px;
   text-decoration: none;
-  transition: color 0.15s;
 }
 
-.home-link img {
-  width: 30px;
+.brand img {
+  width: 34px;
+  flex: none;
 }
 
-.home-link:hover {
-  color: var(--heading);
+.brand-name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
 }
 
+.brand-tag {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--blue-soft);
+  color: var(--blue-deep);
+  font-size: 12.5px;
+  font-weight: 600;
+}
 
+/* Stage */
 .stage {
   display: flex;
   flex: 1;
@@ -106,15 +125,16 @@ a {
 .product-logo {
   width: clamp(88px, 9vw, 112px);
   margin-bottom: 26px;
-  filter: drop-shadow(0 12px 30px rgba(10, 60, 200, 0.35));
+  filter: drop-shadow(0 14px 28px rgba(23, 72, 168, 0.28));
 }
 
 .stage h1 {
   margin: 0;
-  color: var(--heading);
+  color: var(--ink);
   font-size: clamp(34px, 5.5vw, 56px);
   font-weight: 600;
   letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .badge {
@@ -123,12 +143,12 @@ a {
   gap: 9px;
   margin-top: 22px;
   padding: 6px 14px;
-  border: 1px solid var(--accent-line);
+  border: 1px solid rgba(31, 94, 214, 0.25);
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: #a9baf0;
+  background: var(--blue-soft);
+  color: var(--blue-deep);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .badge::before {
@@ -136,36 +156,26 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--blue);
 }
 
+/* Footer */
 .site-footer {
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
 }
 
 .site-footer .wrap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px;
   padding-top: 22px;
   padding-bottom: 26px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 13.5px;
+  text-align: center;
 }
 
-.site-footer a {
-  text-decoration: none;
-  transition: color 0.15s;
-}
-
-.site-footer a:hover {
-  color: var(--heading);
-}
-
-
+/* 404 */
 .not-found-code {
-  margin: 0 0 10px;
+  margin-bottom: 10px;
   color: var(--muted);
   font-size: 14px;
   font-weight: 500;
@@ -173,28 +183,46 @@ a {
 
 .not-found-text {
   margin: 12px 0 28px;
+  color: var(--muted);
 }
 
 .btn {
   display: inline-flex;
   align-items: center;
-  height: 42px;
-  padding: 0 20px;
-  border-radius: 8px;
-  background: var(--accent);
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--blue);
   color: #fff;
-  font-size: 14.5px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
-  transition: background 0.15s;
+  transition: background-color 0.2s;
 }
 
 .btn:hover {
-  background: var(--accent-hover);
+  background: var(--blue-deep);
 }
 
 @media (max-width: 640px) {
   .wrap {
-    padding: 0 20px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }
